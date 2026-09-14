@@ -1,0 +1,12 @@
+flutter_native_splash:
+  color: "#f5f5f5"
+  color_dark: "#389E0D"
+  image: assets/logos/logo_terang.png
+  image_dark: assets/logos/logo_gelap.png
+
+  android_12:
+    color: "#f5f5f5"
+    color_dark: "#389E0D"
+    image: assets/logos/logo_terang.png
+    image_dark: assets/logos/logo_gelap.png
+
