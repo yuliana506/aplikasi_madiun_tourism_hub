@@ -1,5 +1,6 @@
 import 'package:aplikasi_magang/common/widgets/backgrounds/gradient_backgrounds.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/event/event_controller.dart';
+import 'package:aplikasi_magang/features/authentication/screens/aboutevents/about_events_screens.dart';
 import 'package:aplikasi_magang/features/authentication/screens/eventscreens/widgets/event_container.dart';
 import 'package:aplikasi_magang/features/authentication/screens/eventscreens/widgets/event_list.dart';
 import 'package:aplikasi_magang/features/authentication/screens/homescreens/widgets/drawer_custom.dart';
@@ -11,12 +12,14 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class EventScreens extends StatelessWidget {
-  const EventScreens({super.key});
+  const EventScreens({super.key, });
+
 
   @override
   Widget build(BuildContext context) {
     final dark = ChelperDictionary.isDarkMode(context);
     final eventcontroller = Get.find<EventController>();
+    
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -69,7 +72,8 @@ class EventScreens extends StatelessWidget {
                         ),
                         locationEvent: event.locationName ?? '',
                         description:
-                            event.description ?? 'tidak ada deskripsi tersedia',
+                            event.description ?? 'tidak ada deskripsi tersedia', 
+                        onTap: () => Get.to(() => AboutEventsScreens(events: event)),
                       );
                     },
                   ),

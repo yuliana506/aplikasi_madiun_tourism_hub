@@ -1,3 +1,4 @@
+import 'package:aplikasi_magang/data/models/events/event_models.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/logout/logout_controller.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/profile/profile_controller.dart';
 import 'package:aplikasi_magang/features/authentication/screens/account/edit%20profile/edit_profile_screens.dart';
@@ -13,7 +14,10 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 
 class CdrawerCustom extends StatelessWidget {
-  const CdrawerCustom({super.key});
+  const CdrawerCustom({super.key, });
+
+
+  
 
   @override
   Widget build(BuildContext context) {

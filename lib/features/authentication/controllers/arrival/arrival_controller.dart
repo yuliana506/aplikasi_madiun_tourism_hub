@@ -1,6 +1,8 @@
 import 'package:aplikasi_magang/common/widgets/loader/loaders.dart';
 import 'package:aplikasi_magang/data/models/monument/monument_model.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/monuments/monuments_controller.dart';
+import 'package:aplikasi_magang/features/authentication/controllers/profile/profile_controller.dart';
+import 'package:aplikasi_magang/features/authentication/controllers/roadmap/roadmap_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -70,6 +72,13 @@ class ArrivalController extends GetxController {
         title: 'Terimakasih',
         message: 'ulasan kamu berhasil dikirim',
       );
+
+      if (Get.isRegistered<RoadmapController>()) {
+        Get.find<RoadmapController>().loadRoadmap();
+        
+      }if (Get.isRegistered<ProfileController>()) {
+        ProfileController.instance.fetchProfile();
+      }
     } catch (e) {
       CLoaders.erorrSnackBar(
         title: 'Gagal',

@@ -1,4 +1,5 @@
 import 'package:aplikasi_magang/common/styles/spacing_styles_sc.dart';
+import 'package:aplikasi_magang/features/authentication/controllers/forgot_password/forgot_password_controller.dart';
 import 'package:aplikasi_magang/features/authentication/screens/login/login_screens.dart';
 import 'package:aplikasi_magang/features/authentication/screens/resetpassword/reset_screens.dart';
 import 'package:aplikasi_magang/util/constants/colors.dart';
@@ -7,13 +8,16 @@ import 'package:aplikasi_magang/util/constants/text_string.dart';
 import 'package:aplikasi_magang/util/helpers/helper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/utils.dart';
 
 class ForgetScreens extends StatelessWidget {
   const ForgetScreens({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(ForgotPasswordController());
     final dark = ChelperDictionary.isDarkMode(context);
     return Scaffold(
       body: SingleChildScrollView(
@@ -59,25 +63,29 @@ class ForgetScreens extends StatelessWidget {
               ),
               const SizedBox(height: Csizes.defaultSpace),
               // Form email
-              TextFormField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  labelText: Ctext.emailForm,
-                  filled: true,
-                  fillColor: dark ? Ccolors.black : Ccolors.accent,
-                  border: const OutlineInputBorder(borderSide: BorderSide.none),
-                  // Border saat kursor berada di dalam input (Fokus)
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(
-                      color: Ccolors.primary,
-                      width: 2.0,
+              Form(
+                key: controller.forgotFormKey,
+                child: TextFormField(
+                  controller: controller.email,
+                  validator: (v) => GetUtils.isEmail(v?.trim() ?? '') ? null : 'email tidak valid',
+                  decoration: InputDecoration(
+                    labelText: Ctext.emailForm,
+                    filled: true,
+                    fillColor: dark ? Ccolors.black : Ccolors.accent,
+                    border: const OutlineInputBorder(borderSide: BorderSide.none),
+                    // Border saat kursor berada di dalam input (Fokus)
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(
+                        color: Ccolors.primary,
+                        width: 2.0,
+                      ),
                     ),
-                  ),
-                  // Border saat input aktif tapi tidak fokus (Opsional)
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
+                    // Border saat input aktif tapi tidak fokus (Opsional)
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
               ),
@@ -86,7 +94,7 @@ class ForgetScreens extends StatelessWidget {
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => Get.to(() => const ResetScreens()),
+                  onPressed: controller.sendOtp,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Ccolors.buttonPrimary,
                     padding: EdgeInsets.only(top: 18, bottom: 18),

@@ -1,4 +1,5 @@
 import 'package:aplikasi_magang/common/styles/spacing_styles_sc.dart';
+import 'package:aplikasi_magang/features/authentication/controllers/forgot_password/forgot_password_controller.dart';
 import 'package:aplikasi_magang/features/authentication/screens/login/login_screens.dart';
 import 'package:aplikasi_magang/util/constants/colors.dart';
 import 'package:aplikasi_magang/util/constants/sizes.dart';
@@ -15,6 +16,7 @@ class OtpScreens extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = ChelperDictionary.isDarkMode(context);
+    final controller = ForgotPasswordController.instance;
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -26,7 +28,7 @@ class OtpScreens extends StatelessWidget {
                   Align(
                     alignment: AlignmentGeometry.topLeft,
                     child: IconButton(
-                      onPressed: () => Get.to(() =>  LoginScreens()),
+                      onPressed: () => Get.to(() => LoginScreens()),
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       icon: Icon(
@@ -57,215 +59,54 @@ class OtpScreens extends StatelessWidget {
                 ],
               ),
               // otp form
-              const SizedBox(height: Csizes.defaultSpace),
-              Form(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      height: 70,
-                      width: 56,
-                      child: TextFormField(
-                        onSaved: (pin1) {},
-                        onChanged: (value) {
-                          if (value.length == 1) {
-                            FocusScope.of(context).nextFocus();
-                          }
-                        },
-                        keyboardType: TextInputType.number,
-                        textAlign: TextAlign.center,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(1),
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        decoration: InputDecoration(
-                          hintText: "0",
-                          filled: true,
-                          fillColor: dark ? Ccolors.black : Ccolors.accent,
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(6, (i) {
+                  return SizedBox(
+                    height: 70,
+                    width: 48,
+                    child: TextFormField(
+                      controller: controller.otpControllers[i],
+                      focusNode: controller.otpFocusNodes[i],
+                      autofocus: i == 0,
+                      onChanged: (value) => controller.onOtpChanged(i, value),
+                      keyboardType: TextInputType.number,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleLarge,
+                      inputFormatters: [
+                        LengthLimitingTextInputFormatter(1),
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
+                      decoration: InputDecoration(
+                        counterText: '',
+                        filled: true,
+                        fillColor: dark ? Ccolors.black : Ccolors.accent,
+                        border: const OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: const BorderSide(
+                            color: Ccolors.primary,
+                            width: 2.0,
                           ),
-                          // Border saat kursor berada di dalam input (Fokus)
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
-                              color: Ccolors.primary,
-                              width: 2.0,
-                            ),
-                          ),
-                          // Border saat input aktif tapi tidak fokus (Opsional)
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: BorderSide.none,
                         ),
                       ),
                     ),
-                    SizedBox(
-                      height: 70,
-                      width: 56,
-                      child: TextFormField(
-                        onSaved: (pin2) {},
-                        onChanged: (value) {
-                          if (value.length == 1) {
-                            FocusScope.of(context).nextFocus();
-                          }
-                        },
-                        keyboardType: TextInputType.number,
-                        textAlign: TextAlign.center,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(1),
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        decoration: InputDecoration(
-                          hintText: "0",
-                          filled: true,
-                          fillColor: dark ? Ccolors.black : Ccolors.accent,
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                          ),
-                          // Border saat kursor berada di dalam input (Fokus)
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
-                              color: Ccolors.primary,
-                              width: 2.0,
-                            ),
-                          ),
-                          // Border saat input aktif tapi tidak fokus (Opsional)
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 70,
-                      width: 56,
-                      child: TextFormField(
-                        onSaved: (pin3) {},
-                        onChanged: (value) {
-                          if (value.length == 1) {
-                            FocusScope.of(context).nextFocus();
-                          }
-                        },
-                        keyboardType: TextInputType.number,
-                        textAlign: TextAlign.center,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(1),
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        decoration: InputDecoration(
-                          hintText: "0",
-                          filled: true,
-                          fillColor: dark ? Ccolors.black : Ccolors.accent,
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                          ),
-                          // Border saat kursor berada di dalam input (Fokus)
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
-                              color: Ccolors.primary,
-                              width: 2.0,
-                            ),
-                          ),
-                          // Border saat input aktif tapi tidak fokus (Opsional)
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 70,
-                      width: 56,
-                      child: TextFormField(
-                        onSaved: (pin4) {},
-                        onChanged: (value) {
-                          if (value.length == 1) {
-                            FocusScope.of(context).nextFocus();
-                          }
-                        },
-                        keyboardType: TextInputType.number,
-                        textAlign: TextAlign.center,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(1),
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        decoration: InputDecoration(
-                          hintText: "0",
-                          filled: true,
-                          fillColor: dark ? Ccolors.black : Ccolors.accent,
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                          ),
-                          // Border saat kursor berada di dalam input (Fokus)
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
-                              color: Ccolors.primary,
-                              width: 2.0,
-                            ),
-                          ),
-                          // Border saat input aktif tapi tidak fokus (Opsional)
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 70,
-                      width: 56,
-                      child: TextFormField(
-                        onSaved: (pin5) {},
-                        onChanged: (value) {
-                          if (value.length == 1) {
-                            FocusScope.of(context).nextFocus();
-                          }
-                        },
-                        keyboardType: TextInputType.number,
-                        textAlign: TextAlign.center,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(1),
-                          FilteringTextInputFormatter.digitsOnly,
-                        ],
-                        decoration: InputDecoration(
-                          hintText: "0",
-                          filled: true,
-                          fillColor: dark ? Ccolors.black : Ccolors.accent,
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                          ),
-                          // Border saat kursor berada di dalam input (Fokus)
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(
-                              color: Ccolors.primary,
-                              width: 2.0,
-                            ),
-                          ),
-                          // Border saat input aktif tapi tidak fokus (Opsional)
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                }),
               ),
+
               const SizedBox(height: Csizes.spaceBtwItems),
               // button submit
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: () => Get.to(() => const OtpScreens()),
+                  onPressed: controller.verifyOtp,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Ccolors.buttonPrimary,
                     padding: EdgeInsets.only(top: 18, bottom: 18),

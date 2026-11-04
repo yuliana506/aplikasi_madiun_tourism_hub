@@ -4,6 +4,7 @@ import 'package:aplikasi_magang/features/authentication/controllers/logout/logou
 import 'package:aplikasi_magang/features/authentication/controllers/minimaps/minimaps_controller.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/monuments/monuments_controller.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/profile/profile_controller.dart';
+import 'package:aplikasi_magang/features/authentication/controllers/roadmap/roadmap_controller.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/signup/signup_controller.dart';
 import 'package:aplikasi_magang/features/catalog/controller/simple_home_controller.dart';
 import 'package:aplikasi_magang/util/connection/network_manager.dart';
@@ -21,6 +22,7 @@ class GeneralBindings extends Bindings {
     Get.put(MonumentsController());
     Get.put(MinimapsController());
     Get.put(LogoutController());
+    Get.put(RoadmapController());
     
   }
   

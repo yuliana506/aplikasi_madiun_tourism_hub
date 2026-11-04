@@ -7,6 +7,7 @@ class ApiEndpoint {
   static final MonumentEndpoints monument = MonumentEndpoints();
   static final EventEnpoints event = EventEnpoints();
   static final ReviewEndpoints review = ReviewEndpoints();
+  static final JourneyEndpoints journey = JourneyEndpoints();
 
 }
 
@@ -14,6 +15,11 @@ class AuthEndpoints {
   final String register = '/register';
   final String login = '/login';
   final String logout = '/logout';
+  final String forgotPassword = '/forgot-password';
+  final String verifyOtp = '/verify-otp';
+  final String resetPassword = '/reset-password';
+  
+
 }
 
 class UserEndpoints {
@@ -26,6 +32,7 @@ class MonumentEndpoints {
   final String  monuments = '/monuments';
   String detailMonument(int id) => '/monuments/$id';
   String feedbackMonument(int id) => '/monuments/$id/feedback';
+  
 
 }
 
@@ -36,4 +43,9 @@ class ReviewEndpoints{
 
 class EventEnpoints {
   final String events ='/events';
+}
+
+
+class JourneyEndpoints {
+ final  String journey = '/monuments/journey';
 }

@@ -2,6 +2,7 @@
 
 import 'package:aplikasi_magang/common/widgets/layout/grid_layout.dart';
 import 'package:aplikasi_magang/common/widgets/profileimagepict/profile_image_pict.dart';
+import 'package:aplikasi_magang/data/models/events/event_models.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/event/event_controller.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/monuments/monuments_controller.dart';
 import 'package:aplikasi_magang/features/authentication/controllers/profile/profile_controller.dart';
@@ -22,7 +23,8 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, });
+
 
   @override
   Widget build(BuildContext context) {

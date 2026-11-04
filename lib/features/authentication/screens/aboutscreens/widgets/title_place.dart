@@ -15,7 +15,7 @@ class CtitlePlace extends StatelessWidget {
       style: Theme.of(context).textTheme.headlineMedium!.apply(
         color: dark ? Colors.white : Ccolors.darkGrey,
       ),
-      maxLines: 2,
+      maxLines: 3,
       textAlign: TextAlign.justify,
       overflow: TextOverflow.ellipsis,
       softWrap: true,

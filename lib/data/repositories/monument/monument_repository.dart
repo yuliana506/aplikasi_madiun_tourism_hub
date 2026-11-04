@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:aplikasi_magang/util/API/api_endpoint.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -106,5 +107,30 @@ class MonumentRepository {
         .timeout(_timeoutDuration, onTimeout: _throwTimeout);
         return _handleRespone(response);
       });
+    }
+
+
+    Future<Map<String, dynamic>> fecthJourney({double? latitude, double? longitude}) async
+    {
+      return _safeRequest(() async {
+        final token = await _getToken();
+        final queryParams = <String, String>{};
+        if (latitude!=null) queryParams['latitude'] = latitude.toString();
+        if (longitude!=null) queryParams['longitude'] = longitude.toString();
+
+        final url = Uri.parse(ApiEndpoint.baseUrlV1 + ApiEndpoint.journey.journey).replace(
+          queryParameters: queryParams.isNotEmpty? queryParams: null
+        );
+        // hapus nanti
+        debugPrint('[ROADMAP] GET $url');
+        final sw = Stopwatch()..start();
+        
+
+        final response = await http
+            .get(url, headers: _authHeaders(token))
+            .timeout(_timeoutDuration, onTimeout: _throwTimeout);
+        debugPrint('[ROADMAP] status=${response.statusCode} dalam ${sw.elapsedMilliseconds} ms' );
+        return _handleRespone(response);
+      }) ;
     }
   }
