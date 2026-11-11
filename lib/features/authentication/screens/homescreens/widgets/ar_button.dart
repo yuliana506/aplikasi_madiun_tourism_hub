@@ -1,6 +1,10 @@
 
+import 'package:aplikasi_magang/features/authentication/controllers/unity_controller/ar_view_page.dart';
+import 'package:aplikasi_magang/features/authentication/screens/fiturAr/ar_scanner_page.dart';
 import 'package:aplikasi_magang/util/constants/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 
 class Car_button extends StatelessWidget {
   const Car_button({
@@ -10,7 +14,7 @@ class Car_button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){},
+      onTap: ()=> Get.to(()=> ArViewPage()),
       child: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

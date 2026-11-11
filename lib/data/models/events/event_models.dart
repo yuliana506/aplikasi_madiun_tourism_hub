@@ -1,3 +1,5 @@
+import 'package:aplikasi_magang/util/API/api_endpoint.dart';
+
 class EventModel {
   final int id;
   final int monumentId;
@@ -46,7 +48,7 @@ static String? _resolveImageUrl(String? rawUrl) {
     return rawUrl;
   }
 
-  // Kalau path relatif (misal '/storage/event_banners/xxx.png'), gabung dengan base URL
-  return 'http://10.0.2.2$rawUrl';
+  final path = rawUrl.startsWith('/') ? rawUrl : '/$rawUrl';
+  return '${ApiEndpoint.host}$path';
 }
 }

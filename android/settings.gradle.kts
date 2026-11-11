@@ -26,4 +26,25 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.2.20" apply false
 }
 
+// 👇 TAMBAHKAN BLOK INI AGAR GRADLE MENEMUKAN LIBRARY VUFORIA DI UNITY
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        // Mengarahkan Gradle untuk mencari file .aar lokal dari Unity / Vuforia
+        flatDir {
+            dirs(
+                file("./unityLibrary/libs"),
+                file("./unityLibrary/src/main/libs")
+            )
+        }
+    }
+}
+
 include(":app")
+
+// unity
+include(":unityLibrary")
+project(":unityLibrary").projectDir = file("./unityLibrary")

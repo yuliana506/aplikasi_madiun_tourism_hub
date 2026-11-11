@@ -1,6 +1,11 @@
 class ApiEndpoint {
-  static const String baseUrl = 'http://10.0.2.2/api';
-  static const String baseUrlV1 = 'http://10.0.2.2/api/v1';
+  static const String host = 'http://127.0.0.1:8000'; // IP laptop, tambah :8000 jika pakai artisan serve
+  static const String baseUrl = '$host/api';
+  static const String baseUrlV1 = '$host/api/v1';
+  // static const String baseUrl = 'http://10.0.2.2/api';
+  // static const String baseUrlV1 = 'http://10.0.2.2/api/v1';
+  // static const String baseUrl = 'http://127.0.0.1:8000/api';
+  // static const String baseUrlV1 = 'http://127.0.0.1:8000/api/v1';
 
   static final AuthEndpoints auth = AuthEndpoints();
   static final UserEndpoints user = UserEndpoints();

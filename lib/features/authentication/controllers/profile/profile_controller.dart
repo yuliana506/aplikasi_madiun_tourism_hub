@@ -1,7 +1,7 @@
 import 'dart:io';
-
 import 'package:aplikasi_magang/common/widgets/loader/loaders.dart';
 import 'package:aplikasi_magang/data/repositories/profile/profile_repository.dart';
+import 'package:aplikasi_magang/util/API/api_endpoint.dart';
 import 'package:aplikasi_magang/util/constants/image_strings.dart';
 import 'package:aplikasi_magang/util/popups/full_screens_loader.dart';
 import 'package:flutter/material.dart';
@@ -51,11 +51,32 @@ class ProfileController extends GetxController {
   void clearLastName() => lastNameController.clear();
   void clearEmail() => emailController.clear();
   void clearPhoneNumber() => phoneNumberController.clear();
+  // versi emulator
+  // String _fixImageUrl(String url) 
+  // { final fixedUrl = url.replaceFirst('127.0.0.1', '10.0.2.2');
+  // return '$fixedUrl?v=${DateTime.now().millisecondsSinceEpoch}';
+  // }
+  // versi realdevice
+  String _fixImageUrl(String url) {
+  final api = Uri.parse(ApiEndpoint.baseUrl); // ganti dengan base URL API-mu
+  var uri = Uri.parse(url);
 
-  String _fixImageUrl(String url) 
-  { final fixedUrl = url.replaceFirst('127.0.0.1', '10.0.2.2');
-  return '$fixedUrl?v=${DateTime.now().millisecondsSinceEpoch}';
+  // path relatif -> jadikan absolut
+  if (!uri.hasScheme) uri = api.resolve(url);
+
+  // host lokal -> samakan dengan host API
+  if (uri.host == '127.0.0.1' || uri.host == 'localhost') {
+    uri = uri.replace(scheme: api.scheme, host: api.host, port: api.port);
   }
+
+  // cache buster yang aman terhadap query yang sudah ada
+  return uri.replace(queryParameters: {
+    ...uri.queryParameters,
+    'v': DateTime.now().millisecondsSinceEpoch.toString(),
+  }).toString();
+}
+
+
   Future<void> fetchProfile() async {
     try {
       isLoading.value = true;
@@ -71,6 +92,10 @@ class ProfileController extends GetxController {
         final journey = data['monument_journey'];
         visitedMonuments.value = journey?['visited'] ?? 0;
         totalMonuments.value = journey?['total'] ?? 0;
+
+        // di fetchProfile, tangani string kosong juga
+        final photo = data['photo_url'];
+        photoUrl.value = (photo is String && photo.isNotEmpty) ? _fixImageUrl(photo) : null;
 
         _updateReactiveFields();
       } else {
@@ -137,7 +162,7 @@ class ProfileController extends GetxController {
   @override
   void onClose() {
     firstNameController.dispose();
-    lastNameController.dispose();
+    lastNameController.dispose(); 
     emailController.dispose();
     phoneNumberController.dispose();
     super.onClose();

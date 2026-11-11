@@ -2,6 +2,12 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        // 👇 PERBAIKAN SINTAKS KOTLIN DSL UNTUK FLATDIR
+        flatDir {
+            dir("libs")
+            dir("src/main/libs")
+            dir("$rootDir/unityLibrary/libs")
+        }
     }
 }
 

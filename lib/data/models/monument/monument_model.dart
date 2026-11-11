@@ -1,3 +1,5 @@
+import 'package:aplikasi_magang/util/API/api_endpoint.dart';
+
 class MonumentModel {
   final int id;
   final String name;
@@ -54,6 +56,10 @@ class MonumentModel {
       return rawUrl;
     }
 
-    return 'http://10.0.2.2$rawUrl';
+    // versi emulator
+    // return 'http://10.0.2.2$rawUrl';
+
+  final path = rawUrl.startsWith('/') ? rawUrl : '/$rawUrl';
+  return '${ApiEndpoint.host}$path';
   }
 }

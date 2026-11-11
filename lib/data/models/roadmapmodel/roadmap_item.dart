@@ -1,3 +1,5 @@
+import 'package:aplikasi_magang/util/API/api_endpoint.dart';
+
 enum RoadmapStatus { completed, unlocked, locked }
 
 class RoadmapItem {
@@ -51,7 +53,8 @@ class RoadmapItem {
       return rawUrl;
     };
 
-    return 'http://10.0.2.2$rawUrl';
+    final path = rawUrl.startsWith('/') ? rawUrl : '/$rawUrl';
+  return '${ApiEndpoint.host}$path';
   }
 
   
